@@ -88,6 +88,9 @@ _SAFE_LOCAL_KEY = re.compile(
     r"|push\.(?:default|autosetupremote|followtags)|pull\.(?:rebase|ff)|fetch\.prune"
     r"|init\.defaultbranch|commit\.gpgsign|tag\.gpgsign|gpg\.format"
     r"|index\.(?:version|threads|skiphash)|feature\.(?:manyfiles|experimental)"
+    # git-lfs writes this version marker on its first run; only git-lfs reads it,
+    # and every filter driver, git-lfs included, is switched off here.
+    r"|lfs\.repositoryformatversion"
     r")$",
     re.IGNORECASE,
 )

@@ -1125,7 +1125,10 @@ def test_a_git_lfs_store_for_other_files_is_not_refused(
     _remote, repo = _repo_with_remote(tmp_path)
     root = repo / "security"
     run(capsys, root, "init", "--access-restricted")
+    # What a repository git-lfs has run in carries: the store, and the version
+    # marker git-lfs writes to the repository's own config.
     (repo / ".git" / "lfs" / "objects").mkdir(parents=True)
+    _git(repo, "config", "lfs.repositoryformatversion", "0")
     wc = vcs.detect(root)
     assert {"status": "??", "path": "security/.magpie-tracker.json"} in wc.status(root)
     assert wc.publish(root, "security: import\n", [], push=False)["committed"] is True
