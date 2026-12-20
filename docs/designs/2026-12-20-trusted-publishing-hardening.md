@@ -111,7 +111,7 @@ Titles, detection and routes use no ASF wording outside the `asf` route, as the 
 | H-RL-13 | A final release uploads the voted artefacts, after a fresh build from the tag matched them byte for byte | R | 4 | needs a reproducible build |
 
 H-RL-08 through H-RL-12 apply to every repository with a publishing workflow (`ctx.publishing()`); a repository with none passes them.
-H-RL-13 applies when the release configuration names a voted distribution site; elsewhere it is UNKNOWN with a question.
+H-RL-13 is a GAP wherever the comparison is missing; a project that does not vote on artefacts before publishing opts out of it, since a file check cannot tell whether it votes.
 
 Detection, all from saved files and saved reads:
 
